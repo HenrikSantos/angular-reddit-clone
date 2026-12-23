@@ -91,7 +91,7 @@ button{border:0;background:none;color:inherit}
 .detail-title{font-weight:800;font-size:26px;line-height:1.25;margin:13px 0 7px;letter-spacing:-.7px}
 .post-text{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .post-photo{width:100%;height:225px;display:grid;place-items:center;overflow:hidden;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:0}
-.post-photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.post-photo img{width:100%;height:100%;object-fit:cover;object-position:center 85%;transition:transform .4s}
 button.post-photo:hover img{transform:scale(1.025)}
 .detail-photo{height:auto;max-height:500px}.detail-photo img{max-height:500px;object-fit:contain}
 .post-actions{display:flex;align-items:center;gap:7px;margin:13px 0 0;flex-wrap:wrap}
