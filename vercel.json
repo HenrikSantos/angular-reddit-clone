@@ -1,5 +1,12 @@
 {
   "rewrites": [
-    { "source": "/post/:id", "destination": "/index.html" }
-  ]
+    {
+      "source": "/post/:id",
+      "destination": "/index.html"
+    }
+  ],
+  "framework": "angular",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/current-directory"
 }
