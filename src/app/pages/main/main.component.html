@@ -84,11 +84,12 @@
         </ng-container>
         <ng-template #missingPost><div class="empty panel"><span>✦</span><h2>Post not found</h2><p>It may belong to another demo session.</p><button class="primary" (click)="navigate('Home')">Go home</button></div></ng-template>
       </ng-template>
+      <footer class="feed-footer" aria-label="Portfolio developer credit"><p>© {{ year }} · Portfolio demo by <a href="https://henriksantos.github.io/" target="_blank" rel="noopener noreferrer">Henrik Santos ↗</a></p><span>Built with Angular.</span></footer>
     </main>
     <aside class="right-rail">
       <section class="welcome panel"><div class="welcome-art"><span>✧</span><span>✦</span><span class="welcome-letter">r<span>.</span></span><span>✳</span></div><div class="welcome-body"><span class="eyebrow">THE INTERNET, TOGETHER.</span><h2>Find your people.</h2><p>Join communities around the things you love. This is a fully interactive, local demo.</p><button class="primary wide" (click)="openModal('post')"><svg><use href="#i-plus"/></svg>Create a post</button></div></section>
       <section class="trending panel"><div class="rail-heading"><div><p class="section-label">EXPLORE</p><h2>Popular communities</h2></div><svg><use href="#i-trend"/></svg></div><div *ngFor="let c of communities.slice(0,5); let i=index" class="trending-row"><span class="trend-index">0{{i+1}}</span><button class="trend-link" (click)="navigate(c.name)"><span class="community-icon" [style.background]="c.color">{{ c.icon }}</span><span><strong>r/{{ c.name }}</strong><small>{{ c.members }} demo members</small></span></button><button class="small-join" [class.joined]="isJoined(c.name)" [attr.aria-label]="(isJoined(c.name)?'Leave ':'Join ')+c.name" (click)="join(c.name)"><svg *ngIf="isJoined(c.name); else addIcon"><use href="#i-check"/></svg><ng-template #addIcon>Join</ng-template></button></div></section>
-      <section class="rail-footer"><span class="demo-badge"><i></i> PORTFOLIO DEMO</span><p>Fictional posts and communities. Voting, saving and posting are stored only in your browser.</p><p>Reddit-style UI made with Angular · 2026</p></section>
+      <section class="rail-footer"><span class="demo-badge"><i></i> PORTFOLIO DEMO</span><p>Fictional posts and communities. Voting, saving and posting are stored only in your browser.</p><p>Reddit-style UI made with Angular · {{ year }}</p></section>
     </aside>
   </div>
   <ng-template #postCard let-post let-isDetail="isDetail">

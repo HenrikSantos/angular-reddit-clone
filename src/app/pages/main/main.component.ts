@@ -30,6 +30,7 @@ function loadState(): DemoState {
   styleUrls: ["./main.component.css"],
 })
 export class MainComponent implements OnInit, OnDestroy {
+  readonly year = new Date().getFullYear();
   state = loadState();
   query = "";
   sort: Sort = "Hot";
