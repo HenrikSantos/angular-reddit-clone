@@ -1,7 +1,6 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { MainComponent } from "./pages/main/main.component";
-import { PostRouteComponent } from "./pages/post-route/post-route.component";
 
 const routes: Routes = [
   {
@@ -10,8 +9,9 @@ const routes: Routes = [
   },
   {
     path: "post/:id",
-    component: PostRouteComponent
+    component: MainComponent
   },
+  {path: "**", redirectTo: ""},
 ];
 
 @NgModule({

@@ -1,7 +1,113 @@
-<app-header></app-header>
-<main class="my-5 flex justify-center gap-5">
-  <section class="w-4/12">
-    <app-post *ngFor="let post of posts" [post]="post"></app-post>
-  </section>
-  <app-create-your-own-page class="w-2/12"></app-create-your-own-page>
-</main>
+<div class="app" [class.dark]="state.dark" (keydown.escape)="closeModal(); showMenu = false; sidebarOpen = false">
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-5-7 5V5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 13 7-8 7 8h-5v6h-4v-6z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 11 7 8 7-8h-5V5h-4v6z"/></symbol>
+    <symbol id="i-comment" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-8 8H4l1.6-3.3A8 8 0 1 1 20 11.5z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="m15 4 6 6-6 6v-4h-4c-4 0-6 2-7 5 0-7 3-9 7-9h4z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 15.2A8.8 8.8 0 0 1 9 3.5 9 9 0 1 0 20.5 15.2z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 6 6 7 6 12a6 6 0 0 1-12 0c0-4 3-7 4-8 0 3 2 4 2 4 1-3 0-6 0-8z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <header class="topbar">
+    <button class="icon-button mobile-menu" aria-label="Open navigation" (click)="sidebarOpen = !sidebarOpen"><svg><use href="#i-menu"/></svg></button>
+    <a class="brand" href="/" (click)="$event.preventDefault(); navigate('Home')">
+      <span class="brand-symbol"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="none" stroke="white" stroke-width="2" stroke-linecap="round" d="m18 12 2-6 6 1"/><circle cx="26" cy="7" r="2.3" fill="white"/><ellipse cx="18" cy="21" rx="11" ry="7.5" fill="white"/><circle cx="7" cy="18" r="3" fill="white"/><circle cx="29" cy="18" r="3" fill="white"/><circle cx="14" cy="20" r="1.8" fill="#ff4500"/><circle cx="22" cy="20" r="1.8" fill="#ff4500"/><path d="M13 24c3 2 7 2 10 0" fill="none" stroke="#262626" stroke-linecap="round"/></svg></span><strong>reddit<span>.</span></strong>
+    </a>
+    <label class="search"><svg><use href="#i-search"/></svg><input aria-label="Search posts" placeholder="Search posts, people, communities" [(ngModel)]="query" (ngModelChange)="onSearch()"><button *ngIf="query" class="icon-button clear-search" aria-label="Clear search" (click)="query = ''"><svg><use href="#i-close"/></svg></button><kbd *ngIf="!query">Explore</kbd></label>
+    <div class="header-actions">
+      <span class="demo-badge"><i></i> DEMO</span>
+      <button class="icon-button theme-button" [attr.aria-label]="state.dark ? 'Switch to light mode' : 'Switch to dark mode'" (click)="toggleTheme()"><svg><use [attr.href]="state.dark ? '#i-sun' : '#i-moon'"/></svg></button>
+      <button class="primary create-button" (click)="openModal('post')"><svg><use href="#i-plus"/></svg><span>Create</span></button>
+      <div class="profile-wrap">
+        <button class="profile" aria-label="Demo profile menu" [attr.aria-expanded]="showMenu" (click)="showMenu = !showMenu"><img src="assets/avatar.png" alt=""><span class="online-dot"></span></button>
+        <div class="profile-menu panel" *ngIf="showMenu"><strong>Demo guest</strong><p>Your changes stay on this device.</p><button (click)="navigate('Saved')">Saved posts</button><button (click)="toggleTheme()">Change appearance</button><a href="https://henriksantos.github.io/" target="_blank" rel="noopener noreferrer">Developer portfolio ↗</a></div>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" [class.open]="sidebarOpen" aria-label="Main navigation">
+      <div class="sidebar-content">
+        <p class="section-label">FEEDS</p>
+        <button [class.selected]="view === 'Home' && !detailId" (click)="navigate('Home')"><svg><use href="#i-home"/></svg> Home</button>
+        <button [class.selected]="view === 'Popular' && !detailId" (click)="navigate('Popular')"><svg><use href="#i-trend"/></svg> Popular</button>
+        <button [class.selected]="view === 'Saved' && !detailId" (click)="navigate('Saved')"><svg><use href="#i-bookmark"/></svg> Saved <span class="nav-count" *ngIf="state.saved.length">{{ state.saved.length }}</span></button>
+        <div class="sidebar-divider"></div>
+        <p class="section-label">COMMUNITIES <span>{{ communities.length }}</span></p>
+        <button *ngFor="let c of communities" [class.selected]="view === c.name && !detailId" (click)="navigate(c.name)"><span class="community-icon" [style.background]="c.color">{{ c.icon }}</span><span>r/{{ c.name }}</span><span class="joined-dot" *ngIf="isJoined(c.name)"></span></button>
+        <button class="add-community" (click)="openModal('community')"><svg><use href="#i-plus"/></svg> Create community</button>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-note"><span class="mini-mark">r.</span><div><strong>Built for curious minds.</strong><p>Portfolio recreation, no live Reddit connection.</p></div></div>
+        <a class="sidebar-footer" href="https://henriksantos.github.io/" target="_blank" rel="noopener noreferrer">By Henrik Santos ↗</a>
+      </div>
+    </aside>
+    <button *ngIf="sidebarOpen" class="scrim" aria-label="Close navigation" (click)="sidebarOpen=false"></button>
+    <main class="feed" id="main">
+      <ng-container *ngIf="!detailId; else detailView">
+        <section class="feed-intro">
+          <div><span class="eyebrow"><span></span> YOUR FRONT PAGE</span><h1>{{ pageTitle }}<span class="heading-dot">.</span></h1><p>{{ pageDescription }}</p></div>
+          <div class="intro-icon" *ngIf="view==='Home'" aria-hidden="true">
+            <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="intro-face">r<span>.</span></span><span class="spark spark-one">✦</span><span class="spark spark-two">✳</span>
+          </div>
+          <button *ngIf="!['Home','Popular','Saved'].includes(view)" class="join-button" [class.joined]="isJoined(view)" (click)="join(view)">{{ isJoined(view) ? "Joined" : "+ Join" }}</button>
+        </section>
+        <div class="composer panel" (click)="openModal('post')">
+          <img src="assets/avatar.png" alt=""><button class="composer-input" (click)="$event.stopPropagation(); openModal('post')">What's on your mind?</button><button class="primary" (click)="$event.stopPropagation(); openModal('post')"><svg><use href="#i-plus"/></svg><span>Post</span></button>
+        </div>
+        <div class="feed-toolbar">
+          <div class="sorts" role="group" aria-label="Sort posts">
+            <button *ngFor="let item of sorts" [class.active]="sort === item" [attr.aria-pressed]="sort === item" (click)="sort = item"><svg><use [attr.href]="item === 'Hot' ? '#i-flame' : item === 'New' ? '#i-clock' : '#i-trend'"/></svg>{{ item }}</button>
+          </div><span class="posts-count">{{ filteredPosts.length }} {{ filteredPosts.length === 1 ? 'post' : 'posts' }}</span>
+        </div>
+        <div *ngIf="query.trim()" class="search-label">Results for <strong>“{{ query }}”</strong><button (click)="query=''">Clear</button></div>
+        <div *ngIf="!filteredPosts.length" class="empty panel"><span>✦</span><h2>{{ view === 'Saved' ? 'Nothing saved yet' : 'Nothing here yet' }}</h2><p>{{ query ? 'Try another search.' : view === 'Saved' ? 'Save a post to revisit it later.' : 'Start the conversation with a new post.' }}</p><button class="primary" (click)="view === 'Saved' ? navigate('Home') : query ? query='' : openModal('post')">{{ view==='Saved' ? 'Explore posts' : query ? 'Clear search' : 'Create a post' }}</button></div>
+        <ng-container *ngFor="let post of filteredPosts"><ng-container *ngTemplateOutlet="postCard; context: {$implicit:post, isDetail:false}"></ng-container></ng-container>
+      </ng-container>
+      <ng-template #detailView>
+        <button class="back-button" (click)="navigate(view)"><svg><use href="#i-back"/></svg> Back to {{ pageTitle }}</button>
+        <ng-container *ngIf="detail as post; else missingPost">
+          <ng-container *ngTemplateOutlet="postCard; context: {$implicit:post, isDetail:true}"></ng-container>
+          <section class="comments panel"><div class="comment-heading"><div><span class="eyebrow"><span></span> THE CONVERSATION</span><h2>{{ comments(post).length }} Comments</h2></div><span>Demo discussion</span></div>
+            <form (ngSubmit)="addComment(post)" class="comment-form"><img src="assets/avatar.png" alt=""><div><label class="sr-only" for="commentText">Write a comment</label><textarea id="commentText" name="comment" [(ngModel)]="commentText" placeholder="What's your take?" maxlength="500" rows="3"></textarea><button class="primary" type="submit" [disabled]="!commentText.trim()">Comment</button></div></form>
+            <div class="comment-list" *ngFor="let comment of comments(post); let i = index"><span class="comment-avatar" [style.background]="community(post.subreddit.name).color">{{ comment.comment_author[0] }}</span><div><strong>u/{{ comment.comment_author }}</strong><p>{{ comment.comment_text }}</p><div class="comment-actions"><button [class.voted-up]="state.commentVotes[post.id+'-'+i]===1" aria-label="Upvote comment" (click)="commentVote(post.id,i,1)"><svg><use href="#i-up"/></svg></button><span>{{ commentScore(post.id,i,comment.comment_score) }}</span><button [class.voted-down]="state.commentVotes[post.id+'-'+i]===-1" aria-label="Downvote comment" (click)="commentVote(post.id,i,-1)"><svg><use href="#i-down"/></svg></button><button (click)="commentText='@'+comment.comment_author+' '">Reply</button></div></div></div>
+          </section>
+        </ng-container>
+        <ng-template #missingPost><div class="empty panel"><span>✦</span><h2>Post not found</h2><p>It may belong to another demo session.</p><button class="primary" (click)="navigate('Home')">Go home</button></div></ng-template>
+      </ng-template>
+    </main>
+    <aside class="right-rail">
+      <section class="welcome panel"><div class="welcome-art"><span>✧</span><span>✦</span><span class="welcome-letter">r<span>.</span></span><span>✳</span></div><div class="welcome-body"><span class="eyebrow">THE INTERNET, TOGETHER.</span><h2>Find your people.</h2><p>Join communities around the things you love. This is a fully interactive, local demo.</p><button class="primary wide" (click)="openModal('post')"><svg><use href="#i-plus"/></svg>Create a post</button></div></section>
+      <section class="trending panel"><div class="rail-heading"><div><p class="section-label">EXPLORE</p><h2>Popular communities</h2></div><svg><use href="#i-trend"/></svg></div><div *ngFor="let c of communities.slice(0,5); let i=index" class="trending-row"><span class="trend-index">0{{i+1}}</span><button class="trend-link" (click)="navigate(c.name)"><span class="community-icon" [style.background]="c.color">{{ c.icon }}</span><span><strong>r/{{ c.name }}</strong><small>{{ c.members }} demo members</small></span></button><button class="small-join" [class.joined]="isJoined(c.name)" [attr.aria-label]="(isJoined(c.name)?'Leave ':'Join ')+c.name" (click)="join(c.name)"><svg *ngIf="isJoined(c.name); else addIcon"><use href="#i-check"/></svg><ng-template #addIcon>Join</ng-template></button></div></section>
+      <section class="rail-footer"><span class="demo-badge"><i></i> PORTFOLIO DEMO</span><p>Fictional posts and communities. Voting, saving and posting are stored only in your browser.</p><p>Reddit-style UI made with Angular · 2026</p></section>
+    </aside>
+  </div>
+  <ng-template #postCard let-post let-isDetail="isDetail">
+    <article class="post panel" [class.full-post]="isDetail">
+      <div class="post-meta"><button class="community-link" (click)="navigate(post.subreddit.name)"><span class="community-icon" [style.background]="community(post.subreddit.name).color">{{ community(post.subreddit.name).icon }}</span><strong>r/{{ post.subreddit.name }}</strong></button><span class="meta-dot"></span><span>u/{{post.author}}</span><span class="post-demo">DEMO</span></div>
+      <h2 *ngIf="!isDetail"><button class="post-title" (click)="openPost(post.id)">{{post.title}}</button></h2><h1 *ngIf="isDetail" class="detail-title">{{post.title}}</h1>
+      <p class="post-text">{{post.post_comment}}</p>
+      <button *ngIf="post.img && !isDetail" class="post-photo" (click)="openPost(post.id)" [attr.aria-label]="'Open '+post.title"><img [src]="post.img" [alt]="post.title" loading="lazy" (error)="hideImage($event)"></button>
+      <div *ngIf="post.img && isDetail" class="post-photo detail-photo"><img [src]="post.img" [alt]="post.title" (error)="hideImage($event)"></div>
+      <div class="post-actions"><div class="vote" [class.voted-up]="state.votes[post.id]===1" [class.voted-down]="state.votes[post.id]===-1"><button aria-label="Upvote" [attr.aria-pressed]="state.votes[post.id]===1" (click)="vote(post,1)"><svg><use href="#i-up"/></svg></button><strong>{{score(post)}}</strong><button aria-label="Downvote" [attr.aria-pressed]="state.votes[post.id]===-1" (click)="vote(post,-1)"><svg><use href="#i-down"/></svg></button></div><button class="action-pill" (click)="openPost(post.id)"><svg><use href="#i-comment"/></svg><span>{{comments(post).length}}<span class="action-text"> Comments</span></span></button><button class="action-pill" (click)="share(post)"><svg><use href="#i-share"/></svg><span class="action-text">Share</span></button><button class="action-pill save-button" [class.is-saved]="isSaved(post.id)" [attr.aria-label]="isSaved(post.id)?'Unsave post':'Save post'" [attr.aria-pressed]="isSaved(post.id)" (click)="save(post)"><svg><use href="#i-bookmark"/></svg><span class="action-text">{{isSaved(post.id)?'Saved':'Save'}}</span></button></div>
+    </article>
+  </ng-template>
+  <div *ngIf="modal" class="modal-backdrop" (click)="closeModal()">
+    <section class="modal panel" role="dialog" aria-modal="true" [attr.aria-label]="modal==='post'?'Create a post':'Create community'" (click)="$event.stopPropagation()">
+      <button class="icon-button close-modal" aria-label="Close dialog" (click)="closeModal()"><svg><use href="#i-close"/></svg></button>
+      <span class="eyebrow"><span></span> LOCAL DEMO</span><h2>{{modal==='post'?'Start a conversation':'Create a community'}}</h2><p class="modal-note">Content is stored only on this device.</p>
+      <form *ngIf="modal==='post'; else communityForm" (ngSubmit)="createPost()"><label>Community<select name="community" [(ngModel)]="postCommunity"><option *ngFor="let c of communities" [value]="c.name">r/{{c.name}}</option></select></label><label>Title<input name="title" [(ngModel)]="postTitle" maxlength="120" placeholder="Give your post a title"></label><label>Text<textarea name="body" [(ngModel)]="postBody" maxlength="1500" rows="5" placeholder="Share your thoughts…"></textarea></label><p class="error" *ngIf="formError">{{formError}}</p><div class="modal-actions"><button type="button" class="action-pill" (click)="closeModal()">Cancel</button><button type="submit" class="primary">Publish locally</button></div></form>
+      <ng-template #communityForm><form (ngSubmit)="createCommunity()"><label>Community name<input name="communityName" [(ngModel)]="communityName" maxlength="22" placeholder="e.g. Design"></label><label>Description<textarea name="description" [(ngModel)]="communityDescription" maxlength="180" rows="3" placeholder="What brings people together?"></textarea></label><p class="error" *ngIf="formError">{{formError}}</p><div class="modal-actions"><button type="button" class="action-pill" (click)="closeModal()">Cancel</button><button type="submit" class="primary">Create locally</button></div></form></ng-template>
+    </section>
+  </div>
+  <div class="toast" role="status" *ngIf="notice"><svg><use href="#i-check"/></svg>{{notice}}<button aria-label="Dismiss notification" (click)="notice=''"><svg><use href="#i-close"/></svg></button></div>
+</div>

@@ -9,10 +9,10 @@ export const fakeData = {
       subreddit: {
         name: "Nature",
         image:
-          "https://images.pexels.com/photos/14934612/pexels-photo-14934612.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "assets/photos/photo-00.jpg",
       },
       score: 325,
-      img: "https://images.pexels.com/photos/848573/pexels-photo-848573.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      img: "assets/photos/photo-01.jpg",
       comments: [
         {
           comment_author: "Plant Eater",
@@ -35,10 +35,10 @@ export const fakeData = {
       subreddit: {
         name: "Cooking",
         image:
-          "https://images.pexels.com/photos/3622643/pexels-photo-3622643.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "assets/photos/photo-02.jpg",
       },
       score: 512,
-      img: "https://images.pexels.com/photos/2608049/pexels-photo-2608049.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      img: "assets/photos/photo-03.jpg",
       comments: [
         {
           comment_author: "Foodie101",
@@ -61,10 +61,10 @@ export const fakeData = {
       subreddit: {
         name: "Space",
         image:
-          "https://images.pexels.com/photos/41162/moon-landing-apollo-11-nasa-buzz-aldrin-41162.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "assets/photos/photo-04.jpg",
       },
       score: 789,
-      img: "https://images.pexels.com/photos/39561/solar-flare-sun-eruption-energy-39561.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      img: "assets/photos/photo-05.jpg",
       comments: [
         {
           comment_author: "SpaceEnthusiast",
@@ -87,10 +87,10 @@ export const fakeData = {
       subreddit: {
         name: "Cats",
         image:
-          "https://images.pexels.com/photos/1170986/pexels-photo-1170986.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "assets/photos/photo-06.jpg",
       },
       score: 632,
-      img: "https://images.pexels.com/photos/18240875/pexels-photo-18240875/free-photo-of-fotografia-animal-fotografia-de-animais-gato-malhado.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      img: "assets/photos/photo-07.jpg",
       comments: [
         {
           comment_author: "KittyFanatic",
@@ -113,10 +113,10 @@ export const fakeData = {
       subreddit: {
         name: "Gaming",
         image:
-          "https://images.pexels.com/photos/4523020/pexels-photo-4523020.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "assets/photos/photo-08.jpg",
       },
       score: 421,
-      img: "https://images.pexels.com/photos/2728255/pexels-photo-2728255.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      img: "assets/photos/photo-09.jpg",
       comments: [
         {
           comment_author: "GamerGirl123",
@@ -139,10 +139,10 @@ export const fakeData = {
       subreddit: {
         name: "Nature",
         image:
-          "https://images.pexels.com/photos/14934612/pexels-photo-14934612.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "assets/photos/photo-00.jpg",
       },
       score: 456,
-      img: "https://images.pexels.com/photos/1647972/pexels-photo-1647972.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      img: "assets/photos/photo-10.jpg",
       comments: [
         {
           comment_author: "MountainLover",
@@ -165,10 +165,10 @@ export const fakeData = {
       subreddit: {
         name: "Cooking",
         image:
-          "https://images.pexels.com/photos/3622643/pexels-photo-3622643.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "assets/photos/photo-02.jpg",
       },
       score: 378,
-      img: "https://images.pexels.com/photos/12405788/pexels-photo-12405788.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      img: "assets/photos/photo-11.jpg",
       comments: [
         {
           comment_author: "DessertFanatic",
@@ -191,10 +191,10 @@ export const fakeData = {
       subreddit: {
         name: "Space",
         image:
-          "https://images.pexels.com/photos/41162/moon-landing-apollo-11-nasa-buzz-aldrin-41162.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "assets/photos/photo-04.jpg",
       },
       score: 654,
-      img: "https://images.pexels.com/photos/816608/pexels-photo-816608.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      img: "assets/photos/photo-12.jpg",
       comments: [
         {
           comment_author: "StellarObserver",

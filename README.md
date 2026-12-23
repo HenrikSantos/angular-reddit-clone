@@ -1,27 +1,20 @@
-# CurrentDirectory
+# Reddit community demo
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.2.
+An Angular recreation of a Reddit-style community experience by [Henrik Santos](https://henriksantos.github.io/). This is a portfolio demo, not a live Reddit service.
 
-## Development server
+## Explore
+- Responsive community navigation, live post search, and Hot/New/Top feed sorting.
+- Discover communities, join communities, upvote/downvote posts, save posts, and share deep links.
+- Open comments, add comments, create posts and communities, switch between light and dark appearance.
+- All demo interactions persist only in the browser's localStorage. No accounts, backend, network writes, or actual Reddit integration.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Development
+```sh
+npm ci --legacy-peer-deps
+npm start
+npm run build
+```
 
-## Code scaffolding
+Production output: `dist/current-directory/`. Client-side post routes use the Vercel rewrite in `vercel.json`.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+The pre-existing sample posts use stock photographs from Pexels, now stored locally for reliable loading. Original source URLs are recorded in `src/assets/photos/SOURCES.md`.
